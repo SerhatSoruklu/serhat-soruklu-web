@@ -27,11 +27,20 @@
     "express": "^5.2.1",
     "express-rate-limit": "^8.5.1",
     "helmet": "^8.1.0",
-    "mongoose": "^9.6.1",
+    "mongoose": "^9.13.1",
     "nodemailer": "^10.2.1"
   },
   "devDependencies": {
     "c8": "^11.0.0",
     "nodemon": "^3.1.14"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "11.0.9"
+    },
+    "test-exclude": {
+      "glob": "14.0.6",
+      "minimatch": "11.0.9"
+    }
   }
 }
