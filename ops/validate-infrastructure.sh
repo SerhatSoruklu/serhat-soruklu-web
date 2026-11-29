@@ -11,6 +11,7 @@ scripts=(
   "$OPS_ROOT/deploy/rollback.sh"
   "$OPS_ROOT/deploy/root-helper.sh"
   "$OPS_ROOT/backup/mongodb-backup.sh"
+  "$OPS_ROOT/deploy/approve-root-artifacts.sh"
 )
 
 for script in "${scripts[@]}"; do
@@ -50,6 +51,10 @@ grep -Fq '127.0.0.1' "$OPS_ROOT/runtime/force-loopback.cjs"
 grep -Fq 'MONGODB_BACKUP_URI' "$OPS_ROOT/backup/mongodb-backup.sh"
 grep -Fq 'BACKUP_S3_URI' "$OPS_ROOT/backup/mongodb-backup.sh"
 grep -Fq 'validate_runtime_environment' "$OPS_ROOT/deploy/root-helper.sh"
+# Root-installed artefacts (units, backup script, Nginx templates) must match the root-owned allowlist.
+grep -Fq 'readonly APPROVED_ARTIFACTS=/etc/serhatsoruklu/approved-root-artifacts.sha256' "$OPS_ROOT/deploy/root-helper.sh"
+[ "$(grep -c 'snapshot_approved "' "$OPS_ROOT/deploy/root-helper.sh")" -ge 4 ]
+! grep -Eq 'install .*"\$release/ops/(systemd|nginx|backup)/' "$OPS_ROOT/deploy/root-helper.sh"
 grep -Fq 'validate_backup_environment' "$OPS_ROOT/deploy/root-helper.sh"
 grep -Fq 'SSH_ORIGINAL_COMMAND' "$OPS_ROOT/deploy/ci-deploy.sh"
 grep -Fq 'origin/main' "$OPS_ROOT/deploy/ci-deploy.sh"
