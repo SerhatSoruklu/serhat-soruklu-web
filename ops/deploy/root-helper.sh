@@ -19,6 +19,9 @@ readonly FRONTEND_ENV=/etc/serhatsoruklu/frontend.env
 readonly BACKEND_ENV=/etc/serhatsoruklu/backend.env
 readonly BACKUP_ENV=/etc/serhatsoruklu/backup.env
 readonly ACME_ROOT=/var/lib/serhatsoruklu/acme
+# Root-owned allowlist of reviewed artefacts the deploy account may have installed as root
+# (systemd units, the backup script, Nginx templates). Format per line: "<sha256>  <label>".
+readonly APPROVED_ARTIFACTS=/etc/serhatsoruklu/approved-root-artifacts.sha256
 
 die() {
   printf 'serhatsoruklu-helper: %s\n' "$*" >&2
@@ -222,8 +225,20 @@ wait_for_local_tls() {
   return 1
 }
 
+require_approved() {
+  local file=$1 label=$2 digest
+  [[ -f "$file" && ! -L "$file" ]] || die "$label is missing or is a symlink"
+  [[ -f "$APPROVED_ARTIFACTS" && ! -L "$APPROVED_ARTIFACTS" ]] || die 'root artefact allowlist is missing'
+  [[ "$(stat -c '%u' "$APPROVED_ARTIFACTS")" == 0 && $(( 8#$(stat -c '%a' "$APPROVED_ARTIFACTS") & 8#022 )) -eq 0 ]] \
+    || die 'root artefact allowlist must be root-owned and not group- or world-writable'
+  digest=$(sha256sum -- "$file" | awk '{print $1}')
+  grep -Eq "^${digest}[[:space:]]+${label}$" "$APPROVED_ARTIFACTS" \
+    || die "$label ($digest) has not been approved for root installation; review it and add it to $APPROVED_ARTIFACTS"
+}
+
 install_unit_file() {
   local source=$1 target=$2 candidate
+  require_approved "$source" "$(basename "$target")"
   candidate="${target}.candidate.$$"
   install -o root -g root -m 0644 -- "$source" "$candidate"
   mv -fT -- "$candidate" "$target"
@@ -342,6 +357,8 @@ install_nginx() {
     *) die 'invalid nginx installation mode' ;;
   esac
   validate_nginx_source "$source"
+  require_approved "$source" "$(basename "$source")"
+  require_approved "$release/ops/nginx/serhatsoruklu-cloudflare-origin-only.conf" serhatsoruklu-cloudflare-origin-only.conf
   transaction=$(new_nginx_transaction)
   site_candidate="${SITE_AVAILABLE}.candidate.$$"
   snippet_candidate="${ORIGIN_SNIPPET}.candidate.$$"
@@ -408,6 +425,7 @@ install_backup() {
   validate_backup_environment
   install_unit_file "$release/ops/backup/serhatsoruklu-mongodb-backup.service" "$BACKUP_UNIT"
   install_unit_file "$release/ops/backup/serhatsoruklu-mongodb-backup.timer" "$BACKUP_TIMER"
+  require_approved "$release/ops/backup/mongodb-backup.sh" mongodb-backup.sh
   install -o root -g root -m 0750 -- "$release/ops/backup/mongodb-backup.sh" "$BACKUP_SCRIPT"
   systemd-analyze verify "$BACKUP_UNIT" "$BACKUP_TIMER"
   systemctl daemon-reload
