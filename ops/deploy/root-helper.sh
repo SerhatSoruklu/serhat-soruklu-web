@@ -141,11 +141,11 @@ install_backend_environment() {
     || die 'backend environment candidate metadata is invalid'
   (( ${BASH_REMATCH[1]} <= 65536 )) || die 'backend environment candidate exceeds 64 KiB'
 
-  trap 'rm -f -- "$target_candidate"' EXIT
+  trap 'rm -f -- "$target_candidate"; cleanup_snapshots' EXIT
   install -o root -g serhatsoruklu -m 0640 -- "$resolved" "$target_candidate"
   validate_runtime_environment "$target_candidate"
   mv -fT -- "$target_candidate" "$BACKEND_ENV"
-  trap - EXIT
+  trap cleanup_snapshots EXIT
   printf 'backend_environment=installed\n'
 }
 
@@ -225,22 +225,42 @@ wait_for_local_tls() {
   return 1
 }
 
-require_approved() {
-  local file=$1 label=$2 digest
+# Root-only snapshots of deploy-owned artefacts. The release tree stays writable by the deploy account, so an
+# artefact is copied once into a root-only directory, the COPY is verified against the allowlist, and every
+# install or render reads only that verified copy (no check-then-reopen of the deploy-owned file).
+SNAPSHOT_DIR=''
+cleanup_snapshots() {
+  if [[ -n "$SNAPSHOT_DIR" && -d "$SNAPSHOT_DIR" ]]; then rm -rf -- "$SNAPSHOT_DIR"; fi
+}
+trap cleanup_snapshots EXIT
+
+# snapshot_approved <source> <label>: sets REPLY to the verified root-only copy (named <label>).
+snapshot_approved() {
+  local file=$1 label=$2 snapshot digest
+  [[ "$label" =~ ^[A-Za-z0-9._-]+$ ]] || die 'invalid artefact label'
   [[ -f "$file" && ! -L "$file" ]] || die "$label is missing or is a symlink"
   [[ -f "$APPROVED_ARTIFACTS" && ! -L "$APPROVED_ARTIFACTS" ]] || die 'root artefact allowlist is missing'
   [[ "$(stat -c '%u' "$APPROVED_ARTIFACTS")" == 0 && $(( 8#$(stat -c '%a' "$APPROVED_ARTIFACTS") & 8#022 )) -eq 0 ]] \
     || die 'root artefact allowlist must be root-owned and not group- or world-writable'
-  digest=$(sha256sum -- "$file" | awk '{print $1}')
-  grep -Eq "^${digest}[[:space:]]+${label}$" "$APPROVED_ARTIFACTS" \
+  if [[ -z "$SNAPSHOT_DIR" ]]; then
+    SNAPSHOT_DIR=$(mktemp -d /run/serhatsoruklu-helper.XXXXXXXX) || die 'cannot create snapshot directory'
+    chmod 0700 -- "$SNAPSHOT_DIR"
+  fi
+  snapshot="$SNAPSHOT_DIR/$label"
+  [[ ! -e "$snapshot" ]] || die "$label was snapshotted twice"
+  timeout 30 install -o root -g root -m 0600 -- "$file" "$snapshot" || die "cannot snapshot $label"
+  [[ -f "$snapshot" && ! -L "$snapshot" ]] || die "$label snapshot is not a regular file"
+  digest=$(sha256sum -- "$snapshot" | awk '{print $1}')
+  grep -Eq "^${digest}[[:space:]]+${label//./\\.}$" "$APPROVED_ARTIFACTS" \
     || die "$label ($digest) has not been approved for root installation; review it and add it to $APPROVED_ARTIFACTS"
+  REPLY=$snapshot
 }
 
 install_unit_file() {
   local source=$1 target=$2 candidate
-  require_approved "$source" "$(basename "$target")"
+  snapshot_approved "$source" "$(basename "$target")"
   candidate="${target}.candidate.$$"
-  install -o root -g root -m 0644 -- "$source" "$candidate"
+  install -o root -g root -m 0644 -- "$REPLY" "$candidate"
   mv -fT -- "$candidate" "$target"
 }
 
@@ -340,7 +360,7 @@ validate_nginx_source() {
 }
 
 install_nginx() {
-  local mode=$1 cert_name=${2:-} release source transaction site_candidate snippet_candidate
+  local mode=$1 cert_name=${2:-} release source snippet_source transaction site_candidate snippet_candidate
   release=$(validate_release "$(current_release)")
   local_health
 
@@ -356,9 +376,11 @@ install_nginx() {
       ;;
     *) die 'invalid nginx installation mode' ;;
   esac
+  snapshot_approved "$source" "$(basename "$source")"
+  source=$REPLY
   validate_nginx_source "$source"
-  require_approved "$source" "$(basename "$source")"
-  require_approved "$release/ops/nginx/serhatsoruklu-cloudflare-origin-only.conf" serhatsoruklu-cloudflare-origin-only.conf
+  snapshot_approved "$release/ops/nginx/serhatsoruklu-cloudflare-origin-only.conf" serhatsoruklu-cloudflare-origin-only.conf
+  snippet_source=$REPLY
   transaction=$(new_nginx_transaction)
   site_candidate="${SITE_AVAILABLE}.candidate.$$"
   snippet_candidate="${ORIGIN_SNIPPET}.candidate.$$"
@@ -374,7 +396,7 @@ install_nginx() {
   else
     sed "s#/srv/serhatsoruklu/shared/acme#$ACME_ROOT#g" "$source" > "$site_candidate"
   fi
-  install -o root -g root -m 0644 -- "$release/ops/nginx/serhatsoruklu-cloudflare-origin-only.conf" "$snippet_candidate"
+  install -o root -g root -m 0644 -- "$snippet_source" "$snippet_candidate"
   chown root:root "$site_candidate" "$snippet_candidate"
   chmod 0644 "$site_candidate" "$snippet_candidate"
   mv -fT -- "$snippet_candidate" "$ORIGIN_SNIPPET"
@@ -425,8 +447,8 @@ install_backup() {
   validate_backup_environment
   install_unit_file "$release/ops/backup/serhatsoruklu-mongodb-backup.service" "$BACKUP_UNIT"
   install_unit_file "$release/ops/backup/serhatsoruklu-mongodb-backup.timer" "$BACKUP_TIMER"
-  require_approved "$release/ops/backup/mongodb-backup.sh" mongodb-backup.sh
-  install -o root -g root -m 0750 -- "$release/ops/backup/mongodb-backup.sh" "$BACKUP_SCRIPT"
+  snapshot_approved "$release/ops/backup/mongodb-backup.sh" mongodb-backup.sh
+  install -o root -g root -m 0750 -- "$REPLY" "$BACKUP_SCRIPT"
   systemd-analyze verify "$BACKUP_UNIT" "$BACKUP_TIMER"
   systemctl daemon-reload
   systemctl enable --now serhatsoruklu-mongodb-backup.timer

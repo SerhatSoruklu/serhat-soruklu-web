@@ -2,7 +2,7 @@
 # Operator tool (run as root): approve the reviewed root-installed artefacts of one release.
 # Usage: sudo bash approve-root-artifacts.sh /srv/serhatsoruklu/releases/<release>   [--write]
 # Without --write it only prints the hashes for review. With --write it appends any new lines to the
-# root-owned allowlist read by serhatsoruklu-deploy-helper (require_approved). Review diffs before approving.
+# root-owned allowlist read by serhatsoruklu-deploy-helper (snapshot_approved). Review diffs before approving.
 set -euo pipefail
 readonly ALLOWLIST=/etc/serhatsoruklu/approved-root-artifacts.sha256
 release=$(realpath -e -- "${1:?release path}")
