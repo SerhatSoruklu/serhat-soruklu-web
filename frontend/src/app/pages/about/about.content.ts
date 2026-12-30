@@ -415,12 +415,12 @@ const aboutSchema = {
       [
         'Stervox is my most ambitious project yet: a financial platform designed to give people a clearer view of their money. I’m building the foundations through VOXCORE, with an in-house ledger and identity-checking workflows as part of the design.',
         'I think of it as making the bricks from clay before building the house. I want to understand and own the core, while using specialist providers through connections that can change as the business grows.',
-        'It will not be easy. I’ve mapped a ten-year direction through 2036, with rollout phases, dependencies and release gates. Stervox is in architecture and foundation development; its production financial core is not implemented. The planned launch is 5 January 2027.',
+        'It will not be easy. I’ve mapped a ten-year direction through 2036, with rollout phases, dependencies and release gates. Stervox is in architecture and foundation development; its production financial core is not implemented. The planned launch is 5 July 2027.',
       ],
       [
         'Stervox, şimdiye kadarki en iddialı projem: insanların parasını daha net görmesini amaçlayan bir finans platformu. Temellerini VOXCORE ile kuruyorum; kendi hesap defterimiz ve kimlik kontrolü süreçlerimiz tasarımın parçası.',
         'Bunu, evi inşa etmeden önce tuğlaları kilden yapmak gibi düşünüyorum. İş büyüdükçe değiştirilebilen bağlantılar üzerinden uzman sağlayıcılardan yararlanırken, çekirdeği anlamak ve sahiplenmek istiyorum.',
-        'Kolay olmayacak. Aşamalı geçişler, bağımlılıklar ve yayın kapılarıyla 2036’ya uzanan on yıllık bir yön belirledim. Stervox, mimari ve temel geliştirme aşamasında; üretim finans çekirdeği henüz uygulanmadı. Planlanan açılış 5 Ocak 2027.',
+        'Kolay olmayacak. Aşamalı geçişler, bağımlılıklar ve yayın kapılarıyla 2036’ya uzanan on yıllık bir yön belirledim. Stervox, mimari ve temel geliştirme aşamasında; üretim finans çekirdeği henüz uygulanmadı. Planlanan açılış 5 Temmuz 2027.',
       ],
     ),
     status: localized('Coming soon · In development', 'Yakında · Geliştirme aşamasında'),
@@ -457,8 +457,8 @@ const aboutSchema = {
       aboutSystemCard(
         '02', 'Stervox',
         localized(
-          'My next commercial venture: a clearer financial life built on an in-house core. VOXCORE and identity workflows are in development, with a planned launch on 5 January 2027 and a phased direction through 2036.',
-          'Bir sonraki ticari girişimim: kendi geliştirdiğim bir çekirdekle daha anlaşılır bir finansal hayat. VOXCORE ve kimlik iş akışları geliştirme aşamasında; hedeflenen çıkış tarihi 5 Ocak 2027, aşamalı yol haritası ise 2036’ya uzanıyor.',
+          'My next commercial venture: a clearer financial life built on an in-house core. VOXCORE and identity workflows are in development, with a planned launch on 5 July 2027 and a phased direction through 2036.',
+          'Bir sonraki ticari girişimim: kendi geliştirdiğim bir çekirdekle daha anlaşılır bir finansal hayat. VOXCORE ve kimlik iş akışları geliştirme aşamasında; hedeflenen çıkış tarihi 5 Temmuz 2027, aşamalı yol haritası ise 2036’ya uzanıyor.',
         ),
         '/systems/stervox',
       ),

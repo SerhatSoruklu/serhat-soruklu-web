@@ -87,7 +87,7 @@ describe('SeoService', () => {
       expect.objectContaining({
         '@type': 'CreativeWork',
         name: 'Stervox',
-        creativeWorkStatus: 'In development. Planned launch: 5 January 2027.',
+        creativeWorkStatus: 'In development. Planned launch: 5 July 2027.',
       }),
     ]));
     expect(graph.some((entity: Record<string, unknown>) => entity['@type'] === 'FinancialProduct' || entity['offers'])).toBe(false);

@@ -161,7 +161,7 @@ export class SystemsComponent {
     },
     {
       title: 'Financial Foundations',
-      description: 'An ambitious in-house core and financial product in development, with a planned launch on 5 January 2027.',
+      description: 'An ambitious in-house core and financial product in development, with a planned launch on 5 July 2027.',
       systems: ['Stervox / VOXCORE']
     },
     {

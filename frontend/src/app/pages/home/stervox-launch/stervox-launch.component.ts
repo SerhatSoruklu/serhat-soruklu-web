@@ -14,8 +14,8 @@ import { RouterLink } from '@angular/router';
 
 import { StervoxBrandComponent } from '../../../shared/stervox-brand/stervox-brand.component';
 
-// Midnight in the UK on 5 January 2027 (GMT). An absolute deadline survives restarts.
-export const STERVOX_RELEASE_AT = Date.UTC(2027, 0, 5);
+// Midnight in the UK on 5 July 2027 (BST). An absolute deadline survives restarts.
+export const STERVOX_RELEASE_AT = Date.parse('2027-07-04T23:00:00Z');
 const CLOCK_SNAPSHOT = makeStateKey<number>('stervox-launch-clock');
 
 export function countdownParts(now: number) {
@@ -68,7 +68,7 @@ export class StervoxLaunchComponent {
       ? 'The planned release date has been reached. Check Stervox for the latest status.'
       : countdownParts(this.now())
           .map((part) => `${part.value} ${part.label.toLowerCase()}`)
-          .join(', ') + ' until the planned Stervox release on 5 January 2027.',
+          .join(', ') + ' until the planned Stervox release on 5 July 2027.',
   );
 
   constructor() {

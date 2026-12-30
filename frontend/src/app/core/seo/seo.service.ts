@@ -687,7 +687,7 @@ export class SeoService {
       alternateName: 'STERVOX / VOXCORE',
       url: routeUrl,
       description: pageSeoMetadata.stervoxSystem.description,
-      creativeWorkStatus: 'In development. Planned launch: 5 January 2027.',
+      creativeWorkStatus: 'In development. Planned launch: 5 July 2027.',
       creator: { '@id': `${this.toAbsoluteUrl('/')}#person` },
       image: this.toAbsoluteUrl(pageSeoMetadata.stervoxSystem.ogImage),
     };

@@ -106,10 +106,10 @@ export const pageSeoMetadata = {
     label: 'Stervox',
     title: 'Stervox | Financial Infrastructure by Serhat Soruklu',
     description:
-      'Meet Stervox: Serhat Soruklu’s ambitious financial platform and in-house VOXCORE foundation. In development; planned launch 5 January 2027.',
+      'Meet Stervox: Serhat Soruklu’s ambitious financial platform and in-house VOXCORE foundation. In development; planned launch 5 July 2027.',
     path: '/systems/stervox',
     ogImage: '/assets/social/serhat-soruklu-systems-stervox-og.png',
-    ogImageAlt: 'STERVOX by Serhat Soruklu. Make the bricks. Build the future. Planned VOXCORE, VOXFINANCE and PostgreSQL architecture. Coming soon, planned launch 5 January 2027.',
+    ogImageAlt: 'STERVOX by Serhat Soruklu. Make the bricks. Build the future. Planned VOXCORE, VOXFINANCE and PostgreSQL architecture. Coming soon, planned launch 5 July 2027.',
     ...rasterSocialImage,
     structuredData: 'stervox',
   },

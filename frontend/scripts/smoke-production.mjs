@@ -163,7 +163,7 @@ try {
   assert.match(stervoxHtml, /<link rel="canonical" href="https:\/\/serhatsoruklu\.com\/systems\/stervox">/, 'Stervox must expose its exact canonical link.');
   assert.ok(stervoxHtml.includes('serhat-soruklu-systems-stervox-og.png'), 'Stervox social metadata must be server-rendered.');
   assert.ok(stervoxHtml.includes('Coming soon'), 'Stervox must retain its development status.');
-  assert.ok(stervoxHtml.includes('5 January 2027'), 'Stervox must show its planned launch date.');
+  assert.ok(stervoxHtml.includes('5 July 2027'), 'Stervox must show its planned launch date.');
   const stervoxTrailingSlashResponse = await secureFetch('/systems/stervox/?campaign=release-smoke', { redirect: 'manual' });
   assert.equal(stervoxTrailingSlashResponse.status, 308);
   assert.equal(stervoxTrailingSlashResponse.headers.get('location'), '/systems/stervox');
