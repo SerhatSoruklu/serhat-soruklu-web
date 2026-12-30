@@ -62,7 +62,7 @@ describe('AboutComponent', () => {
     expect(nativeElement.querySelectorAll('.about-history > li')).toHaveLength(4);
     expect(nativeElement.querySelectorAll('.about-system-card')).toHaveLength(7);
     expect(nativeElement.querySelectorAll('.about-system-card--commercial')).toHaveLength(2);
-    expect(nativeElement.querySelector('.about-system-card--stervox')?.textContent).toContain('5 January 2027');
+    expect(nativeElement.querySelector('.about-system-card--stervox')?.textContent).toContain('5 July 2027');
     expect(nativeElement.querySelectorAll('.about-principles > li')).toHaveLength(4);
     expect(nativeElement.querySelectorAll('.about-academic-stage')).toHaveLength(7);
     expect(nativeElement.querySelectorAll('.about-academic-stage--current')).toHaveLength(1);
@@ -156,7 +156,7 @@ describe('AboutComponent', () => {
     const nativeElement = fixture.nativeElement as HTMLElement;
     expect(nativeElement.querySelector('.about-page')?.getAttribute('lang')).toBe('tr-TR');
     expect(nativeElement.textContent).toContain('Aynı ilkeler açık sistemlere taşındı');
-    expect(nativeElement.querySelector('.about-system-card--stervox')?.textContent).toContain('5 Ocak 2027');
+    expect(nativeElement.querySelector('.about-system-card--stervox')?.textContent).toContain('5 Temmuz 2027');
     expect(nativeElement.querySelector('.about-system-card--stervox')?.textContent).toContain('Bağımsız ticari girişimler');
     expect(nativeElement.textContent).not.toContain(
       'The same principles moved into public systems',

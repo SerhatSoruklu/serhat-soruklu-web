@@ -76,7 +76,8 @@
     "@hono/node-server": "2.1.11",
     "@modelcontextprotocol/sdk": "1.32.2",
     "undici": "7.30.1",
-    "hono": "4.13.23",
+    "parse5": "8.1.1",
+    "hono": "4.13.26",
     "cacache": {
       "glob": "14.0.6"
     },
@@ -84,10 +85,15 @@
       "glob": "14.0.6"
     },
     "ignore-walk": {
-      "minimatch": "11.0.9"
+      "minimatch": "11.0.31"
     },
     "@tufjs/models": {
-      "minimatch": "11.0.9"
-    }
+      "minimatch": "11.0.31"
+    },
+    "beasties": "0.5.7",
+    "vite": "7.3.8",
+    "tar": "8.2.3",
+    "semver": "7.8.6",
+    "minimatch": "11.0.31"
   }
 }

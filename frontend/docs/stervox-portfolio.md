@@ -4,7 +4,7 @@ Public route: `/systems/stervox`. Added on 24 October 2026, directly after Coupy
 
 ## Publication status
 
-Stervox is coming soon, in architecture, design and foundation development. Its planned launch is **5 January 2027**, supplied by the founder. This is a target, not a statement of live availability. Never automatically change status to production when that date arrives. Review actual release evidence and confirmed product scope before changing copy or structured data.
+Stervox is coming soon, in architecture, design and foundation development. Its planned launch is **5 July 2027**, supplied by the founder. This is a target, not a statement of live availability. Never automatically change status to production when that date arrives. Review actual release evidence and confirmed product scope before changing copy or structured data.
 
 The ten-year planning horizon is 2026–2036. The public rollout is a summary of direction, not a newly committed schedule. Partner accounts/cards remain later conditional product Phase 6. Commercial traction, regulated permissions and production reliability are not inferred from the plan.
 

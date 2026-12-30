@@ -160,7 +160,7 @@ export const pressContent = {
     },
     {
       label: '100-WORD BIO',
-      text: 'Serhat Soruklu is a London-based software developer, systems architect and entrepreneur. Born in Osmancık, Turkey, and raised in Tottenham, he began building Coupyn in 2023 and independently operates its frontend, backend, data, technical SEO and infrastructure. He is also building Stervox, an ambitious financial platform with an in-house VOXCORE foundation, a planned launch on 5 January 2027 and a roadmap through 2036. Stervox remains in architecture and foundation development; its production financial core is not implemented. His other technical work includes CODARIS, ChatPDM, Deterministic Boundary Firewall and Continuity Identity Model, exploring responsible systems, explicit boundaries and continuity under operational pressure.',
+      text: 'Serhat Soruklu is a London-based software developer, systems architect and entrepreneur. Born in Osmancık, Turkey, and raised in Tottenham, he began building Coupyn in 2023 and independently operates its frontend, backend, data, technical SEO and infrastructure. He is also building Stervox, an ambitious financial platform with an in-house VOXCORE foundation, a planned launch on 5 July 2027 and a roadmap through 2036. Stervox remains in architecture and foundation development; its production financial core is not implemented. His other technical work includes CODARIS, ChatPDM, Deterministic Boundary Firewall and Continuity Identity Model, exploring responsible systems, explicit boundaries and continuity under operational pressure.',
     },
   ] satisfies readonly PressBiography[],
   photography: [
@@ -256,7 +256,7 @@ export const pressContent = {
     title: 'Stervox system media graphic',
     description: 'First-party Stervox artwork with the official outlined wordmark and planned launch status.',
     previewSrc: '/assets/social/serhat-soruklu-systems-stervox-og.png',
-    previewAlt: 'STERVOX by Serhat Soruklu. Make the bricks. Build the future. Coming soon, planned launch 5 January 2027.',
+    previewAlt: 'STERVOX by Serhat Soruklu. Make the bricks. Build the future. Coming soon, planned launch 5 July 2027.',
     formats: [
       {
         action: 'Open full-resolution PNG', dimensions: '1200 × 630',
@@ -323,7 +323,7 @@ export const pressContent = {
     },
     {
       index: '02', title: 'Stervox',
-      description: 'Financial platform and VOXCORE foundations in development. Planned launch: 5 January 2027; roadmap through 2036.',
+      description: 'Financial platform and VOXCORE foundations in development. Planned launch: 5 July 2027; roadmap through 2036.',
       path: '/systems/stervox',
     },
     {

@@ -9,10 +9,10 @@ describe('Stervox launch countdown', () => {
     expect(countdownDigits(3, 3).map((digit) => digit.changed)).toEqual([false, false]);
   });
 
-  it('uses the absolute 5 January 2027 UK deadline', () => {
-    expect(STERVOX_RELEASE_AT).toBe(Date.parse('2027-01-05T00:00:00Z'));
-    expect(values(Date.parse('2026-10-24T00:00:00Z'))).toEqual([73, 0, 0, 0]);
-    expect(values(Date.parse('2026-10-24T00:00:01Z'))).toEqual([72, 23, 59, 59]);
+  it('uses the absolute 5 July 2027 UK deadline', () => {
+    expect(STERVOX_RELEASE_AT).toBe(Date.parse('2027-07-04T23:00:00Z'));
+    expect(values(Date.parse('2026-10-24T00:00:00Z'))).toEqual([253, 23, 0, 0]);
+    expect(values(Date.parse('2026-10-24T00:00:01Z'))).toEqual([253, 22, 59, 59]);
   });
 
   it('borrows correctly across hours and minutes without accumulating elapsed ticks', () => {

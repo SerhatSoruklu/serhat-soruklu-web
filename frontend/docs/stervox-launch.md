@@ -1,7 +1,7 @@
 # Home launch countdown
 
-The Home launch section uses a fixed target of **5 January 2027 at 00:00 UK time**
-(GMT). It recalculates the remaining time from the current clock every second,
+The Home launch section uses a fixed target of **5 July 2027 at 00:00 UK time**
+(BST, 23:00 UTC on 4 July). It recalculates the remaining time from the current clock every second,
 so refreshes and server restarts do not reset it. No database or browser storage
 is needed. The server transfers its initial clock snapshot for stable hydration.
 Hidden tabs pause the scheduled updates and resynchronise when visible again.
@@ -21,7 +21,7 @@ media rule. This avoids the keyframe-name mismatch reproduced in Angular 21's
 minified component styles. The production browser smoke test checks real
 animations, transforms and opacity rather than only declared animation names.
 
-January is the planned platform milestone, subject to readiness. Mobile apps
+July is the planned platform milestone, subject to readiness. Mobile apps
 are separately described as planned for around May 2027. Store badges are
 preview artwork, not links to unannounced listings.
 
